@@ -1,4 +1,4 @@
-<script lang="ts">
+<script>
 import { isAuthenticated, logout } from '../api/hotel'
 
 export default {
@@ -26,7 +26,7 @@ export default {
       this.$router.push({ path: '/booking', query: code ? { code } : {} })
     },
     goToBooking() {
-      const query: Record<string, string> = {}
+      const query = {}
       if (this.arrDate) query.arr_date = this.arrDate
       if (this.depDate) query.dep_date = this.depDate
       if (this.guests) query.guests = this.guests

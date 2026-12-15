@@ -1,4 +1,4 @@
-<script lang="ts">
+<script>
 import { login } from '../api/hotel'
 
 export default {
@@ -17,7 +17,7 @@ export default {
       try {
         await login(this.loginValue, this.password)
         this.$router.push('/manage')
-      } catch (e: any) {
+      } catch (e) {
         this.error = e?.message || 'Ошибка входа'
       } finally {
         this.loading = false

@@ -1,4 +1,4 @@
-<script lang="ts">
+<script>
 import { createUser, isAuthenticated } from '../api/hotel'
 
 export default {
@@ -9,7 +9,7 @@ export default {
       patronymic: '',
       login: '',
       password: '',
-      photoFile: null as File | null,
+      photoFile: null,
       loading: false,
       error: '',
     }
@@ -20,8 +20,8 @@ export default {
     }
   },
   methods: {
-    onFileChange(event: Event) {
-      const target = event.target as HTMLInputElement
+    onFileChange(event) {
+      const target = event.target
       this.photoFile = target.files && target.files[0] ? target.files[0] : null
     },
     async submitManager() {
@@ -40,7 +40,7 @@ export default {
 
         await createUser(formData)
         this.$router.push('/manage')
-      } catch (e: any) {
+      } catch (e) {
         this.error = e?.message || 'Не удалось добавить менеджера'
       } finally {
         this.loading = false

@@ -1,4 +1,4 @@
-<script lang="ts">
+<script>
 import {
   clearToken,
   dismissUser,
@@ -7,17 +7,14 @@ import {
   getUsers,
   isAuthenticated,
   updatePrice,
-  type BookingListItem,
-  type ManagerUser,
-  type PriceItem,
 } from '../api/hotel'
 
 export default {
   data() {
     return {
-      bookings: [] as BookingListItem[],
-      users: [] as ManagerUser[],
-      prices: [] as PriceItem[],
+      bookings: [],
+      users: [],
+      prices: [],
       canManageBookings: false,
       canManageUsers: false,
       canManagePrices: false,
@@ -47,27 +44,27 @@ export default {
         getPrices(),
       ])
 
-      const statuses: number[] = []
+      const statuses = []
 
       if (bookingsRes.status === 'fulfilled') {
         this.bookings = bookingsRes.value
         this.canManageBookings = true
       } else {
-        statuses.push((bookingsRes.reason as any)?.status)
+        statuses.push(bookingsRes.reason?.status)
       }
 
       if (usersRes.status === 'fulfilled') {
         this.users = usersRes.value
         this.canManageUsers = true
       } else {
-        statuses.push((usersRes.reason as any)?.status)
+        statuses.push(usersRes.reason?.status)
       }
 
       if (pricesRes.status === 'fulfilled') {
         this.prices = pricesRes.value
         this.canManagePrices = true
       } else {
-        statuses.push((pricesRes.reason as any)?.status)
+        statuses.push(pricesRes.reason?.status)
       }
 
       if (
@@ -83,27 +80,27 @@ export default {
 
       this.loading = false
     },
-    formatFullName(user: ManagerUser): string {
+    formatFullName(user) {
       return [user.surname, user.name, user.patronymic].filter(Boolean).join(' ')
     },
-    async handleDismiss(user: ManagerUser) {
+    async handleDismiss(user) {
       this.error = ''
       this.successMessage = ''
       try {
         await dismissUser(user.id)
         this.successMessage = `Менеджер ${this.formatFullName(user)} уволен`
         this.users = await getUsers()
-      } catch (e: any) {
+      } catch (e) {
         this.error = e?.message || 'Не удалось уволить менеджера'
       }
     },
-    async handleSavePrice(price: PriceItem) {
+    async handleSavePrice(price) {
       this.error = ''
       this.successMessage = ''
       try {
         await updatePrice(price.id, price.value)
         this.successMessage = `Прайс ${price.code} обновлён`
-      } catch (e: any) {
+      } catch (e) {
         this.error = e?.message || 'Не удалось обновить прайс'
       }
     },

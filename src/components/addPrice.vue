@@ -1,10 +1,10 @@
-<script lang="ts">
-import { createPrice, getCategories, isAuthenticated, type RoomCategory } from '../api/hotel'
+<script>
+import { createPrice, getCategories, isAuthenticated } from '../api/hotel'
 
 export default {
   data() {
     return {
-      categories: [] as RoomCategory[],
+      categories: [],
       roomCategoryId: '',
       value: '',
       startDate: '',
@@ -23,7 +23,7 @@ export default {
     async loadCategories() {
       try {
         this.categories = await getCategories()
-      } catch (e: any) {
+      } catch (e) {
         this.error = e?.message || 'Не удалось загрузить категории номеров'
       }
     },
@@ -37,7 +37,7 @@ export default {
           start_date: this.startDate,
         })
         this.$router.push('/manage')
-      } catch (e: any) {
+      } catch (e) {
         this.error = e?.message || 'Не удалось добавить прайс'
       } finally {
         this.loading = false

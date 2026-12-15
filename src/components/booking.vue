@@ -1,11 +1,11 @@
-<script lang="ts">
+<script>
 import { getBooking, isAuthenticated, updateBookingStatus } from '../api/hotel'
 
 export default {
   data() {
     return {
       searchInput: '',
-      booking: null as any,
+      booking: null,
       selectedStatusId: '',
       loading: false,
       savingStatus: false,
@@ -15,7 +15,7 @@ export default {
     }
   },
   computed: {
-    bookingCode(): string {
+    bookingCode() {
       const paramCode = typeof this.$route.params.code === 'string' ? this.$route.params.code : ''
       const queryCode = typeof this.$route.query.code === 'string' ? this.$route.query.code : ''
       return (paramCode || queryCode).trim()
@@ -53,13 +53,13 @@ export default {
         const data = await getBooking(code)
         this.booking = data
         this.selectedStatusId = this.resolveStatusId(data?.status)
-      } catch (e: any) {
+      } catch (e) {
         this.error = e?.message || 'Не удалось загрузить заявку'
       } finally {
         this.loading = false
       }
     },
-    resolveStatusId(status: any): string {
+    resolveStatusId(status) {
       if (status === 1 || status === '1' || status === 'Ожидание') return '1'
       if (status === 2 || status === '2' || status === 'Согласована') return '2'
       if (status === 3 || status === '3' || status === 'Отклонена') return '3'
@@ -78,13 +78,13 @@ export default {
       try {
         await updateBookingStatus(this.booking.id, this.selectedStatusId)
         this.$router.push('/manage')
-      } catch (e: any) {
+      } catch (e) {
         this.statusError = e?.message || 'Не удалось изменить статус заявки'
       } finally {
         this.savingStatus = false
       }
     },
-    formatGuestName(guest: any): string {
+    formatGuestName(guest) {
       return [guest.surname, guest.name, guest.patronymic].filter(Boolean).join(' ')
     },
   },

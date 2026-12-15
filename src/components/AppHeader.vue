@@ -1,4 +1,4 @@
-<script lang="ts">
+<script>
 import { isAuthenticated, logout } from '../api/hotel'
 
 export default {

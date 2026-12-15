@@ -1,10 +1,10 @@
-<script lang="ts">
-import { getCategory, type RoomCategory } from '../api/hotel'
+<script>
+import { getCategory } from '../api/hotel'
 
 export default {
   data() {
     return {
-      category: null as RoomCategory | null,
+      category: null,
       loading: false,
       error: '',
     }
@@ -28,7 +28,7 @@ export default {
       this.error = ''
       try {
         this.category = await getCategory(id)
-      } catch (e: any) {
+      } catch (e) {
         this.error = e?.message || 'Не удалось загрузить категорию номера'
       } finally {
         this.loading = false

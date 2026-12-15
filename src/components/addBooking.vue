@@ -1,13 +1,11 @@
-<script lang="ts">
+<script>
 import {
   calculateStay,
   createBooking,
   getCategories,
-  type GuestPayload,
-  type RoomCategory,
 } from '../api/hotel'
 
-function createEmptyGuest(): GuestPayload {
+function createEmptyGuest() {
   return {
     surname: '',
     name: '',
@@ -24,16 +22,16 @@ export default {
     return {
       arrDate: '',
       depDate: '',
-      selectedCategoryId: null as number | null,
+      selectedCategoryId: null,
       email: '',
       phone: '',
       city: '',
-      categories: [] as RoomCategory[],
-      calculations: {} as Record<number, { total: number; available: number }>,
+      categories: [],
+      calculations: {},
       loadingCategories: false,
       submitting: false,
       errorMessage: '',
-      guests: [createEmptyGuest()] as GuestPayload[],
+      guests: [createEmptyGuest()],
     }
   },
   watch: {
@@ -73,10 +71,10 @@ export default {
       try {
         this.categories = await getCategories()
         if (this.categories.length > 0 && this.selectedCategoryId === null) {
-          this.selectedCategoryId = this.categories[0]!.id
+          this.selectedCategoryId = this.categories[0].id
         }
         await this.updateCalculations()
-      } catch (e: any) {
+      } catch (e) {
         this.errorMessage = e?.message || 'Не удалось загрузить категории номеров'
       } finally {
         this.loadingCategories = false
@@ -100,14 +98,14 @@ export default {
             const available = days.length
               ? Math.min(...days.map((day) => Number(day.available_rooms ?? 0)))
               : cat.number_of_apartments
-            return [cat.id, { total, available }] as const
+            return [cat.id, { total, available }]
           } catch {
             return null
           }
         }),
       )
 
-      const next: Record<number, { total: number; available: number }> = {}
+      const next = {}
       for (const item of entries) {
         if (item) {
           next[item[0]] = item[1]
@@ -118,7 +116,7 @@ export default {
     addGuest() {
       this.guests.push(createEmptyGuest())
     },
-    removeGuest(index: number) {
+    removeGuest(index) {
       if (this.guests.length > 1) {
         this.guests.splice(index, 1)
       }
@@ -153,7 +151,7 @@ export default {
 
         const code = result?.code || ''
         this.$router.push({ path: '/booking', query: code ? { code } : {} })
-      } catch (e: any) {
+      } catch (e) {
         this.errorMessage = e?.message || 'Ошибка при создании заявки на бронирование'
       } finally {
         this.submitting = false
@@ -207,7 +205,7 @@ export default {
                   <div class="card-img-overlay p-2">
                     <div class="d-flex justify-content-between align-items-start gap-1">
                       <span class="badge bg-info">
-                        {{ calculations[category.id] ? `${calculations[category.id]!.total} руб` : 'Укажите даты' }}
+                        {{ calculations[category.id] ? `${calculations[category.id].total} руб` : 'Укажите даты' }}
                       </span>
                       <input
                         :id="`category-${category.id}`"
@@ -280,7 +278,7 @@ export default {
                   </div>
                   <div>
                     Свободных номеров:
-                    {{ calculations[category.id] ? calculations[category.id]!.available : category.number_of_apartments }}
+                    {{ calculations[category.id] ? calculations[category.id].available : category.number_of_apartments }}
                   </div>
                   <router-link
                     :to="`/category/${category.id}`"

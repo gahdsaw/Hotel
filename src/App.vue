@@ -1,4 +1,4 @@
-<script lang="ts">
+<script>
 import AppHeader from './components/AppHeader.vue'
 
 export default {
