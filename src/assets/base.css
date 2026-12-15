@@ -1,0 +1,44 @@
+:root {
+  --ink: #1f2a27;
+  --muted: #6f7975;
+  --paper: #f7f6f2;
+  --surface: #ffffff;
+  --line: #dde2de;
+  --forest: #315a4b;
+  --forest-dark: #24483a;
+  --gold: #bd9965;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
