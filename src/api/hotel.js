@@ -1,4 +1,5 @@
-const BASE_URL = 'http://server.vippo.ru/api'
+// const BASE_URL = 'http://server.vippo.ru/api'
+const BASE_URL = 'http://10.74.10.10/api'
 const TOKEN_KEY = 'hotel_user_token'
 
 export function getToken() {
